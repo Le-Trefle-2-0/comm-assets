@@ -1,0 +1,37 @@
+name: Publier les stickers Folio sur Discord
+
+# Se lance à chaque modification des stickers sur la branche de travail, ou à la main (Actions > Run workflow).
+# Prérequis (Settings > Secrets and variables > Actions) :
+#   - secret   DISCORD_BOT_TOKEN : token du bot (présent sur le serveur, permission « Créer des expressions »)
+#   - variable DISCORD_GUILD_ID  : ID du serveur
+on:
+  push:
+    branches: [claude/project-thread-yy48d1]
+    paths: ["stickers-folio/**", ".github/workflows/stickers-folio.yml"]
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Format des stickers"
+        type: choice
+        options: [apng, gif, lottie]
+        default: apng
+
+permissions:
+  contents: read
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publier
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
+          FORMAT: ${{ inputs.format || 'apng' }}
+        run: |
+          if [ -z "$DISCORD_BOT_TOKEN" ] || [ -z "$GUILD_ID" ]; then
+            echo "Secret DISCORD_BOT_TOKEN ou variable DISCORD_GUILD_ID manquant : rien n'est publié."
+            exit 1
+          fi
+          python3 stickers-folio/publier_stickers.py
