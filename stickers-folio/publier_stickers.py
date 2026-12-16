@@ -2,7 +2,8 @@
 
 Variables d'environnement : DISCORD_BOT_TOKEN, GUILD_ID, FORMAT (apng | gif | lottie, défaut apng).
 Le bot doit être sur le serveur avec la permission « Créer des expressions ».
-Les stickers déjà présents sous le même nom sont ignorés (supprimez-les d'abord pour les remplacer).
+Les stickers déjà présents sous le même nom sont ignorés, sauf ceux listés dans remplacer.txt
+(un nom par ligne) : ceux-là sont supprimés puis republiés.
 """
 import json, os, sys, time, uuid, urllib.request, urllib.error
 
@@ -47,7 +48,12 @@ def multipart(fields, fname, data, ftype):
     return out, f'multipart/form-data; boundary={b}'
 
 
-existing = {s['name'] for s in call('GET', f'/guilds/{GUILD}/stickers')}
+existing = {s['name']: s['id'] for s in call('GET', f'/guilds/{GUILD}/stickers')}
+rp = os.path.join(HERE, 'remplacer.txt')
+replace = {l.strip() for l in open(rp, encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(rp) else set()
+for name in replace & set(existing):
+    call('DELETE', f'/guilds/{GUILD}/stickers/{existing.pop(name)}')
+    print(f'- {name} : ancienne version supprimée')
 errors = 0
 for key, name, emoji, desc in STICKERS:
     if name in existing:
