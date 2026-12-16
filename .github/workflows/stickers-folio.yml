@@ -27,7 +27,7 @@ jobs:
       - name: Publier
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
+          GUILD_ID: ${{ vars.DISCORD_GUILD_ID || secrets.DISCORD_GUILD_ID }}
           FORMAT: ${{ inputs.format || 'apng' }}
         run: |
           if [ -z "$DISCORD_BOT_TOKEN" ] || [ -z "$GUILD_ID" ]; then
