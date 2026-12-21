@@ -42,7 +42,7 @@ page('s2',1080,1080,f'''<div style="position:absolute;inset:0;background:#F6F6F6
 page('s3',1080,1080,f'''<div style="position:absolute;inset:0;background:#202020"></div>{WM.replace('.07','.06')}
 <div class="bar" style="position:absolute;left:70px;top:120px;font-size:112px;color:#F6F6F6">Et vous,<br>qui vous écoute ?</div>
 <div style="position:absolute;left:70px;top:390px;width:600px;font-size:38px;color:#CFCFCF;line-height:1.4">Accompagner quelqu'un, ça pèse aussi. Nos bénévoles écoutent les proches qui s'inquiètent.</div>
-<div style="position:absolute;left:70px;top:640px;font-family:Barlow;font-weight:600;font-size:44px;color:#8CC088">Chaque soir, 20h-23h<br><span style="color:#F6F6F6;font-weight:600">Gratuit · anonyme · sans jugement</span></div>
+<div style="position:absolute;left:70px;top:640px;font-family:Barlow;font-weight:600;font-size:44px;color:#8CC088">Le soir, 20h-23h<br><span style="color:#F6F6F6;font-weight:600">Gratuit · anonyme · sans jugement</span></div>
 <div style="position:absolute;left:70px;top:830px"><span class="pill" style="background:#8CC088;color:#202020;font-size:40px">discord.gg/letrefle</span></div>
 <img src="p1.png" style="position:absolute;right:50px;bottom:110px;height:430px">
 <div class="foot" style="color:#9a9a9a"><span>letrefle.org</span><span>3 / 3</span></div>''')
@@ -56,7 +56,7 @@ def p21(w,h,top):
 <div class="bar" style="position:absolute;left:70px;top:{top+100}px;font-size:96px;color:#F6F6F6">C'est assez grave<br>pour en parler ?</div>
 <div style="position:absolute;left:70px;right:70px;top:{top+330}px">{L}</div>
 <div style="position:absolute;left:70px;right:70px;top:{top+680}px;border-top:3px solid #4E9A52;padding-top:30px" class="bar"><span style="font-size:76px;color:#8CC088">Il n'y a pas de seuil.</span></div>
-<div class="foot" style="color:#9a9a9a;{'bottom:'+str(h-top-930)+'px' if h>1100 else ''}"><span style="color:#8CC088;font-weight:600">discord.gg/letrefle</span><span>Chaque soir, 20h-23h</span></div>'''
+<div class="foot" style="color:#9a9a9a;{'bottom:'+str(h-top-930)+'px' if h>1100 else ''}"><span style="color:#8CC088;font-weight:600">discord.gg/letrefle</span><span>Le soir, 20h-23h</span></div>'''
 page('p21',1080,1080,p21(1080,1080,70))
 page('p21_story',1080,1920,p21(1080,1920,430))
 # story 18
